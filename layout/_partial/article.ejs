@@ -8,11 +8,11 @@
     <%- clover_body_images(post.more, post.path) -%>
   </article>
   <footer class="f-cf">
-    <%_ if (post.prev) { _%>
-      <a href="<%- url_for(post.prev.path) %>" class="link f-fl"><span class="footer-icn iconfont icon-arrow-left"></span><%= clover_title(post.prev.title) %></a>
-    <%_ } _%>
     <%_ if (post.next) { _%>
-      <a href="<%- url_for(post.next.path) %>" class="link f-fr"><%= clover_title(post.next.title) %><span class="footer-icn iconfont icon-arrow-right"></span></a>
+      <a href="<%- url_for(post.next.path) %>" class="link f-fl"><span class="footer-icn iconfont icon-arrow-left"></span><%= clover_title(post.next.title) %></a>
+    <%_ } _%>
+    <%_ if (post.prev) { _%>
+      <a href="<%- url_for(post.prev.path) %>" class="link f-fr"><%= clover_title(post.prev.title) %><span class="footer-icn iconfont icon-arrow-right"></span></a>
     <%_ } _%>
   </footer>
 </section>
