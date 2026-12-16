@@ -1,5 +1,15 @@
 'use strict';
 
+hexo.extend.filter.register('after_init', function () {
+  const generateIndex = hexo.extend.generator.get('index');
+  if (!generateIndex) return;
+
+  hexo.extend.generator.register('index', function (locals) {
+    const posts = locals.posts.filter(post => post.home !== false);
+    return generateIndex.call(this, { ...locals, posts });
+  });
+});
+
 const compare = (a, b) => a > b ? 1 : a < b ? -1 : 0;
 
 hexo.extend.helper.register('clover_browse_groups', function (kind) {
