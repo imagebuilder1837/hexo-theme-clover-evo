@@ -18,7 +18,7 @@
 
 2. 检查站点依赖，补齐缺少的包：
 
-   - 渲染器：`hexo-renderer-ejs`、Markdown 渲染器（例如 `hexo-renderer-marked`）、`hexo-renderer-dartsass`。不要同时安装两套 Sass 渲染器，选项见[配置指南](docs/configuration.md)。
+   - 渲染器：`hexo-renderer-ejs`、Markdown 渲染器（例如 `hexo-renderer-marked`）、`hexo-renderer-dartsass`。不要同时安装两套 Sass 渲染器，选项见[配置指南](docs/user/configuration.md)。
    - 标准列表生成器：`hexo-generator-index`、`hexo-generator-archive`、`hexo-generator-category`、`hexo-generator-tag`。
    - 主题脚本依赖：`image-size`、`parse5`、`hexo-front-matter`、`hexo-util`。这些包由站点直接安装和声明。
 
@@ -28,7 +28,7 @@
    npm install --save image-size parse5 hexo-front-matter hexo-util
    ```
 
-3. 在站点 `_config.yml` 设置 `theme: clover-evo`。站点标题、URL、作者和语言写在顶层；主题导航、社交链接等写在 `theme_config`。安装后应替换或清空示例身份与链接，具体见[配置指南](docs/configuration.md)。
+3. 在站点 `_config.yml` 设置 `theme: clover-evo`。站点标题、URL、作者和语言写在顶层；主题导航、社交链接等写在 `theme_config`。安装后应替换或清空示例身份与链接，具体见[配置指南](docs/user/configuration.md)。
 
 4. 生成站点：
 
@@ -40,7 +40,7 @@
 
 ## 使用文档
 
-- [配置指南](docs/configuration.md)：配置覆盖、导航、分类与标签总览、分页、Sass。
-- [内容指南](docs/content.md)：文章元数据、Atom、图片、标题层级、高亮与代码复制。
+- [配置指南](docs/user/configuration.md)：配置覆盖、导航、分类与标签总览、分页、Sass。
+- [内容指南](docs/user/content.md)：文章元数据、Atom、图片、标题层级、高亮与代码复制。
 
 启用后检查导航是否指向实际页面，并在浏览器中预览桌面和窄屏效果。
