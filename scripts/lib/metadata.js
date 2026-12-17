@@ -13,9 +13,9 @@ function summary(page, config, article) {
 
 function author(page, config) {
   if (page.author === undefined) return typeof config.author === 'string' ? config.author.trim() || undefined : undefined;
-  if (page.author === false) return undefined;
+  if (page.author === false) throw new Error(`${page.source}: replace author: false with an explicit author name (e.g. 佚名)`);
   if (typeof page.author === 'string' && page.author.trim()) return page.author.trim();
-  throw new Error(`${page.source || page.path || page.title}: author must be a non-empty string or false (omit it to inherit the site author)`);
+  throw new Error(`${page.source || page.path || page.title}: author must be a non-empty string (omit it to inherit the site author)`);
 }
 
 function language(page, config) {
@@ -94,11 +94,10 @@ function dates(page) {
       throw new Error(`${page.source || page.path || page.title}: ${field} must be a valid date`);
     }
   }
-  return {
-    published: iso(page.date),
-    modified: recorded.updated === undefined || recorded.updated === null || recorded.updated === ''
-      ? undefined : iso(page.updated)
-  };
+  const published = iso(page.date);
+  const modified = recorded.updated === undefined || recorded.updated === null || recorded.updated === ''
+    ? undefined : iso(page.updated);
+  return { published, modified, activity: modified ?? published };
 }
 
 function resolve(page, config, article) {

@@ -1,6 +1,11 @@
 'use strict';
 
 const metadata = require('./lib/metadata');
+const timeline = require('./lib/timeline');
+
+hexo.model('Post').schema.virtual('clover_activity', function () {
+  return metadata.dates(this).activity;
+});
 
 function pageTitle(context, fallback = context.config.title) {
   let title;
@@ -41,6 +46,7 @@ hexo.extend.helper.register('clover_metadata_html', function (data) {
 // Theme scripts alone do not enable a feed: hexo-generator-feed remains optional.
 hexo.extend.filter.register('before_generate', function () {
   for (const post of hexo.locals.get('posts').toArray()) {
+    timeline.validate(post);
     metadata.resolve(post, hexo.config, true);
   }
   metadata.language({}, hexo.config);

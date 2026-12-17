@@ -1,11 +1,13 @@
 'use strict';
 
+const timeline = require('./lib/timeline');
+
 hexo.extend.filter.register('after_init', function () {
   const generateIndex = hexo.extend.generator.get('index');
   if (!generateIndex) return;
 
   hexo.extend.generator.register('index', function (locals) {
-    const posts = locals.posts.filter(post => post.home !== false);
+    const posts = locals.posts.filter(timeline.includes);
     return generateIndex.call(this, { ...locals, posts });
   });
 });
