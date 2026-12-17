@@ -23,6 +23,10 @@ menu:
   Tag: /tags
   About: /about
 
+# Category overview
+category_order:
+  bottom: []
+
 # List card styles
 card_style:
   home: project-card

@@ -10,6 +10,13 @@ hexo.extend.filter.register('after_init', function () {
   });
 });
 
+hexo.extend.filter.register('before_generate', function () {
+  const bottom = this.theme.config.category_order?.bottom;
+  if (!Array.isArray(bottom) || bottom.some(name => typeof name !== 'string')) {
+    throw new Error('theme_config.category_order.bottom must be an array of strings');
+  }
+});
+
 const compare = (a, b) => a > b ? 1 : a < b ? -1 : 0;
 
 hexo.extend.helper.register('clover_browse_groups', function (kind) {
@@ -20,6 +27,7 @@ hexo.extend.helper.register('clover_browse_groups', function (kind) {
   const monthly = yearly && this.config.archive_generator.monthly;
   const archiveDir = this.config.archive_dir.replace(/^\/+|\/+$/g, '');
   const uncategorized = Symbol('uncategorized');
+  const bottom = archive ? [] : this.theme.category_order.bottom;
   const groups = new Map();
   for (const post of posts) {
     const category = archive ? null : post.categories.data[0];
@@ -28,6 +36,7 @@ hexo.extend.helper.register('clover_browse_groups', function (kind) {
     if (!groups.has(key)) {
       groups.set(key, {
         title: key === uncategorized ? this.__('other_category') : key,
+        bottomIndex: bottom.indexOf(key),
         order: key === uncategorized ? '__CLOVER_OTHERS' : key,
         path,
         posts: [],
@@ -51,7 +60,7 @@ hexo.extend.helper.register('clover_browse_groups', function (kind) {
     }
   }
   return [...groups.values()]
-    .sort((a, b) => (archive ? -1 : 1) * compare(a.order, b.order))
+    .sort((a, b) => a.bottomIndex - b.bottomIndex || (archive ? -1 : 1) * compare(a.order, b.order))
     .map(group => ({
       title: group.title,
       path: group.path,
