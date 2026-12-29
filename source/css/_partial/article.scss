@@ -247,7 +247,7 @@ body[data-layout="about"] .article {
       border-spacing: 0;
       border: 1px solid #ddd;
       table-layout: fixed;
-      word-wrap: break-all;
+      overflow-wrap: anywhere;
       >tbody>tr {
         &:nth-of-type(odd) { background-color: #f9f9f9; }
         &:hover { background-color: #f5f5f5; }

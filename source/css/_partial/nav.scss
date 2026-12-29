@@ -4,7 +4,7 @@
   > .header {
     margin-bottom: 10px;
     // Match the inline title's metrics so font loading cannot resize its line box.
-    font-size: 64px;
+    font-size: min(64px, 16vw);
     line-height: 53px;
     font-family: ThisJuly;
     > .title {
